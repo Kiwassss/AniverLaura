@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Entrar - Convite Laura</title>
+  <style>
+    body{display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#111;color:#fff;font-family:Arial,Helvetica,sans-serif}
+    .card{background:linear-gradient(180deg,#2b2b2b,#181818);padding:28px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.6);width:320px;text-align:center}
+    input[type=password]{width:100%;padding:10px;margin:12px 0;border-radius:8px;border:1px solid #444;background:#000;color:#fff}
+    button{width:100%;padding:10px;border-radius:8px;border:none;background:#e67e22;color:#fff;font-weight:700;cursor:pointer}
+    .hint{font-size:0.85rem;color:#ddd;margin-top:8px}
+    .error{color:#ff6b6b;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Área restrita</h2>
+    <p>Insira a senha para acessar os convites</p>
+    <input id="pwd" type="password" placeholder="Senha">
+    <button id="go">Entrar</button>
+    <div id="msg" class="hint">&nbsp;</div>
+  </div>
+
+  <script>
+    const CORRECT = 'Lauralinda123';
+    const pwd = document.getElementById('pwd');
+    const btn = document.getElementById('go');
+    const msg = document.getElementById('msg');
+    function attempt(){
+      if(pwd.value === CORRECT){
+        // libera e redireciona para home.html
+        window.location.href = 'home.html';
+      } else {
+        msg.textContent = 'Senha incorreta';
+        msg.className = 'error';
+        pwd.value='';
+        pwd.focus();
+      }
+    }
+    btn.addEventListener('click', attempt);
+    pwd.addEventListener('keyup', function(e){ if(e.key === 'Enter') attempt(); });
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Convite Laura</title>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <style>
+        .img-fundo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .imagem-meio {
+            display: block;
+            margin: 0 auto;
+            position: relative;
+            top: 49%;
+            transform: translateY(-50%);
+            width: 100vw;
+            max-width: 100vw;
+            height: auto;
+            z-index: 5;
+        }
+        .borda-topo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: auto;
+            z-index: 10;
+        }
+        .borda-baixo {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100vw;
+            height: auto;
+            z-index: 5;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            background: #fff
+        }
+        
+.img-full {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: auto;
+    max-height: 100vh;
+}
+
+        .mensagem-box {
+            position: absolute;
+            left: 50%;
+            top: 48%; /* ajuste para alinhar verticalmente ao quadrado */
+            transform: translate(-50%, -50%);
+            width: 200px !important; /* ajuste para a largura do quadrado vermelho */
+            height: 400px !important;  /* ajuste para a altura do quadrado vermelho */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 300 !important;    
+            text-align: center;
+            overflow: hidden;
+            background: none;
+        }
+.mensagem-box span {
+    font-family: 'Luckiest Guy', cursive, Arial, sans-serif;
+    color: #ffe97b;
+    font-size: 1.3em !important;
+    word-break: break-word;
+    line-height: 1.1;
+    text-shadow: 2px 2px 8px #00000060;
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+}
+        @media (max-width: 700px) {
+            .mensagem-box {
+                width: 90vw;
+                height: 70px;
+            }
+            .mensagem-box span {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img src="imagem/fundo.png" alt="Fundo" class="img-fundo">
+    <img src="imagem/meio1.png" alt="Imagem do meio" class="imagem-meio">
+    <img src="imagem/bordacima.png" alt="Borda superior" class="borda-topo">
+    <img src="imagem/bordabaixo.png" alt="Borda inferior" class="borda-baixo">
+    <!-- Imagem principal removida para adicionar imagens individualmente -->
+    <div class="mensagem-box" style="display: flex; flex-direction: column; align-items: center;">
+        <span id="mensagem"></span>
+        <div class="confirm-buttons" style="margin-top: 20px; display: flex; justify-content: center; gap: 20px;">
+            <button style="padding: 10px 20px; border: 2px solid #fff; border-radius: 12px; background: transparent; color: #fff; font-family: 'Luckiest Guy', cursive; font-size: 1.2em; cursor: pointer;">SIM</button>
+            <button style="padding: 10px 20px; border: 2px solid #fff; border-radius: 12px; background: transparent; color: #fff; font-family: 'Luckiest Guy', cursive; font-size: 1.2em; cursor: pointer;">NÃO</button>
+        </div>
+    <button type="button" class="ver-lista" style="margin-top: 20px; padding: 10px 20px; border: 2px solid #fff; border-radius: 12px; background: transparent; color: #fff; font-family: 'Luckiest Guy', cursive; font-size: 1.2em; cursor: pointer;">Ver Lista</button>
+    <button onclick="resetAllChoices()" style="margin-top: 10px; padding: 5px 10px; border: 1px solid #fff; border-radius: 5px; background: transparent; color: #fff; font-family: 'Luckiest Guy', cursive; font-size: 0.8em; cursor: pointer;">Reset Choices</button>
+    </div>
+    <script>
+    // ENDPOINT: URL do serviço no Render
+    const RENDER_URL = 'https://aniverlaura.onrender.com'; // URL do backend
+
+        let nome = decodeURIComponent(window.location.pathname.replace('/', '').replace('subpages/', '').replace('.html', '').replace(/_/g, ' '));
+        if (!nome || nome === 'index') nome = "Convidado";
+        const mensagemElement = document.getElementById('mensagem');
+        mensagemElement.textContent = `${nome}, Siga o coelho branco e venha viver meus 15 anos no País das Maravilhas! Confirme sua presença até 15 de novembro para fazer parte dessa aventura inesquecível!`;
+
+        // Load choices from localStorage (fallback)
+        let choices = JSON.parse(localStorage.getItem('choices')) || {};
+
+        // Function to fetch choices from backend
+        async function fetchChoices() {
+            if (!RENDER_URL || RENDER_URL.includes('SEU_SERVICO')) return;
+            try {
+                const response = await fetch(`${RENDER_URL}/choices`);
+                const data = await response.json();
+                choices = data; // Update global choices
+                localStorage.setItem('choices', JSON.stringify(choices)); // Sync to localStorage
+            } catch (e) {
+                console.warn('Erro ao buscar choices:', e);
+            }
+        }
+
+        // Function to reset all choices
+        async function resetAllChoices() {
+            if (confirm('Você realmente quer apagar todas as escolhas? Não faça isso!')) {
+                // Reset in backend
+                if (RENDER_URL) {
+                    try {
+                        await fetch(`${RENDER_URL}/resetall`, { method: 'POST' });
+                    } catch (e) {
+                        console.warn('Erro ao resetar no backend:', e);
+                    }
+                }
+                // Reset in localStorage
+                localStorage.removeItem('choices');
+                choices = {};
+                alert('Choices resetados!');
+                updateResponseList();
+            }
+        }
+
+        // Check if already chosen and redirect
+        if (choices[nome] && choices[nome].choice) {
+            if (choices[nome].choice === 'sim') {
+                window.location.href = 'Sim.html?nome=' + encodeURIComponent(nome);
+            } else if (choices[nome].choice === 'nao') {
+                window.location.href = 'Nao.html?nome=' + encodeURIComponent(nome);
+            }
+        }
+
+        // Prevent right-click context menu
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        // Prevent drag start
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+        });
+
+        // Prevent text selection
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+        });
+
+        // Button click handlers
+        const buttons = document.querySelectorAll('.confirm-buttons button');
+
+        async function sendChoice(payload){
+            // If RENDER_URL is not set or left as placeholder, do nothing and return a helpful error
+            if(!RENDER_URL || RENDER_URL.includes('SEU_SERVICO')){
+                return {ok:false, error:'no-backend'};
+            }
+            try{
+                const endpoint = RENDER_URL.replace(/\/$/, '') + '/save';
+                const r = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+                const json = await r.json();
+                return json;
+            }catch(e){
+                console.warn('sendChoice error', e);
+                return {ok:false, error:e.message};
+            }
+        }
+
+        buttons.forEach(button => {
+            button.addEventListener('click', async () => {
+                const isSim = button.textContent === 'SIM';
+                // update local storage for offline UX
+                choices[nome] = choices[nome] || {resets: 0, history: []};
+                choices[nome].history.push(isSim ? 'sim' : 'nao');
+                choices[nome].choice = isSim ? 'sim' : 'nao';
+                localStorage.setItem('choices', JSON.stringify(choices));
+
+                // prepare payload (envia nome e pasta gerada a partir do nome)
+                const pastaGuess = nome.replace(/ /g, '_');
+                const payload = { nome: nome, pasta: pastaGuess, escolha: isSim ? 'sim' : 'nao' };
+
+                // tente enviar pro backend, mas não bloqueie demais a navegação
+                try{
+                    const res = await Promise.race([ sendChoice(payload), new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),2500)) ]);
+                    console.debug('sendChoice result', res);
+                }catch(e){ console.warn('sendChoice failed or timed out', e); }
+
+                // mensagem e redirect
+                if(isSim){
+                    mensagemElement.textContent = "Que alegria! Prepare-se, pois juntos vamos viver momentos mágicos no País das Maravilhas!";
+                    window.location.href = 'Sim.html?nome=' + encodeURIComponent(nome);
+                } else {
+                    mensagemElement.textContent = "Que pena! O País das Maravilhas sentirá sua falta nessa aventura inesquecível. Esperamos te ver em outra ocasião!";
+                    window.location.href = 'Nao.html?nome=' + encodeURIComponent(nome);
+                }
+            });
+        });
+
+        // List of all guests (hardcoded here, can be moved to a separate file or fetched dynamically)
+        const allGuests = [
+            "Aline Vieira",
+            "Eloah Trindade",
+            "Raíssa Sippert",
+            "Valentina Roncato",
+            "Kevin Schweig",
+            "Emily Venites",
+            "Jucimara Sartor",
+            "Isadora Kuckner",
+            "Manuela Massaia",
+            "Carlos Utzig",
+            "Davi Hartmann",
+            "Caio Simon",
+            "Daniela Schardong & acompanhante",
+            "Bianca Mohr",
+            "Luisa Endres",
+            "Maria Hirt",
+            "Arthur Franken",
+            "Valentina De Cuadra",
+            "Bárbara Pilz",
+            "Kauê & família Andrades",
+            "Amanda Muller",
+            "Cassiano Henrique",
+            "Wenddel Gabriel",
+            "Maria Eduarda",
+            "Pedro Butzke",
+            "Jordany_Becker"
+        ];
+
+        // Function to update the list of responses
+        function updateResponseList() {
+            const listaUl = document.getElementById('lista-ul');
+            if (!listaUl) return; // Prevent error if element not found
+            listaUl.innerHTML = '';
+            // Sort names alphabetically
+            const sortedNames = allGuests.slice().sort((a, b) => a.localeCompare(b));
+            sortedNames.forEach(person => {
+                let statusText = 'Ainda não escolheu';
+                let statusClass = 'status-unknown';
+                if (choices[person] && choices[person].choice) {
+                    if (choices[person].choice === 'sim') {
+                        statusText = 'Sim';
+                        statusClass = 'status-sim';
+                    } else if (choices[person].choice === 'nao') {
+                        statusText = 'Não';
+                        statusClass = 'status-nao';
+                    }
+                }
+                const li = document.createElement('li');
+                li.style.display = 'flex';
+                li.style.justifyContent = 'space-between';
+                li.style.padding = '6px 8px';
+                li.style.borderBottom = '1px solid #eee';
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = person;
+                nameSpan.style.fontWeight = '700';
+                nameSpan.style.color = '#222';
+                const statusSpan = document.createElement('span');
+                statusSpan.textContent = statusText;
+                if(statusClass === 'status-sim') statusSpan.style.color = 'green';
+                else if(statusClass === 'status-nao') statusSpan.style.color = '#c00';
+                else statusSpan.style.color = '#666';
+                li.appendChild(nameSpan);
+                li.appendChild(statusSpan);
+                listaUl.appendChild(li);
+            });
+        }
+
+        // Fetch choices on page load and update list
+        (async () => {
+            await fetchChoices();
+            updateResponseList();
+        })();
+
+        // create modal for list (hidden by default)
+        const modalHtml = `
+                <div id="listaModal" style="display:none; position:fixed; top:10%; left:50%; transform:translateX(-50%); width:90%; max-width:640px; background:#fff; color:#111; z-index:500; padding:16px; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,.5);">
+                    <h3 style="margin-top:6px">Respostas dos convidados</h3>
+                    <ul id="lista-ul" style="list-style:none; padding:8px; margin:0; max-height:60vh; overflow:auto;"></ul>
+                    <div style="position:sticky; bottom:0; background:linear-gradient(180deg, rgba(255,255,255,0), #fff); padding-top:8px;">
+                        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:8px;">
+                            <button id="closeLista" style="background:#e74c3c; color:#fff; border:none; padding:8px 14px; border-radius:6px; cursor:pointer">Fechar</button>
+                        </div>
+                    </div>
+                </div>`;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        // wire buttons to open modal
+        document.querySelectorAll('.ver-lista').forEach(b=>b.addEventListener('click', async ()=>{
+            await fetchChoices();
+            updateResponseList();
+            document.getElementById('listaModal').style.display = 'block';
+        }));
+        document.getElementById('closeLista').addEventListener('click', ()=>{ document.getElementById('listaModal').style.display = 'none'; });
+    </script>
+</body>
+</html>
